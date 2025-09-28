@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+  <!-- Header -->
+  <header class="bg-blue-600 w-full p-4 text-center text-white text-2xl font-bold">
+    Task Management Dashboard
+  </header>
+
+  <!-- Task Form -->
+  <section class="w-full max-w-lg p-4">
+    <form id="taskForm" class="flex flex-col md:flex-row gap-2">
+      <input type="text" id="taskName" placeholder="Task name"
+        class="flex-1 border p-2 rounded-lg" required>
+      <input type="date" id="taskDate" class="border p-2 rounded-lg">
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+        Add Task
+      </button>
+    </form>
+  </section>
+
+  <!-- Filters + Sort -->
+  <div class="flex gap-3 mb-4">
+    <button data-filter="all" class="filter-btn bg-gray-300 px-3 py-1 rounded">All</button>
+    <button data-filter="pending" class="filter-btn bg-gray-300 px-3 py-1 rounded">Pending</button>
+    <button data-filter="completed" class="filter-btn bg-gray-300 px-3 py-1 rounded">Completed</button>
+    <button id="sortBtn" class="bg-purple-500 text-white px-3 py-1 rounded">Sort by Date</button>
+  </div>
+
+  <!-- Task List -->
+  <section id="taskList" class="w-full max-w-lg space-y-2"></section>
+
+  <script src="script.js"></script>
+</body>
+</html>
