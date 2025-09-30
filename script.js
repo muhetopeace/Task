@@ -82,12 +82,13 @@ function editTask(id) {
   saveTasks();
   renderTasks();
 }
-
-// Delete task with fade-out
+//Delete task
 function deleteTask(id) {
-  if (confirm("Are you sure you want to delete this task?")) {
+  if (window.confirm("Are you sure you want to delete this task?")) {
     const taskDiv = [...taskList.children].find(div =>
-      div.querySelector("button")?.getAttribute("onclick")?.includes(`deleteTask(${id})`)
+      [...div.querySelectorAll("button")].some(btn =>
+        btn.getAttribute("onclick")?.includes(`deleteTask(${id})`)
+      )
     );
     if (taskDiv) {
       taskDiv.style.opacity = "0";
@@ -100,6 +101,7 @@ function deleteTask(id) {
     }
   }
 }
+
 
 // Filters
 document.querySelectorAll(".filter-btn").forEach(btn => {
